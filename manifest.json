@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Explain This",
+  "version": "1.0.0",
+  "description": "Select any text, right-click, and get an instant plain-English summary powered by Groq's free LLM API.",
+  "permissions": ["contextMenus", "storage", "activeTab", "scripting"],
+  "host_permissions": ["https://api.groq.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Explain This"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_new_tab": true
+  }
+}
